@@ -18,7 +18,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Build and verify Blender
-        run: docker build --platform linux/amd64 -t "$IMAGE:5.3.0" -t "$IMAGE:latest" - < Dockerfile
+        run: docker build --platform linux/amd64 --provenance=false -t "$IMAGE:5.3.0" -t "$IMAGE:latest" - < Dockerfile
       - name: Publish both tags
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
